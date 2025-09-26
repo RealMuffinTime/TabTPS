@@ -42,6 +42,10 @@ public interface TabTPSPlatform<P, U extends User<P>> {
 
   int maxPlayers();
 
+  int serverDay();
+
+  int serverTime();
+
   void shutdown();
 
   void onReload();

@@ -134,6 +134,16 @@ public final class TabTPSPlugin implements TabTPSPlatform<ServerPlayer, SpongeUs
   }
 
   @Override
+  public int serverDay() {
+    return (int) (this.game.server().worldManager().worlds().iterator().next().properties().dayTime().asTicks().ticks() / 24000);
+  }
+
+  @Override
+  public int serverTime() {
+    return (int) (this.game.server().worldManager().worlds().iterator().next().properties().dayTime().asTicks().ticks() % 24000);
+  }
+
+  @Override
   public void shutdown() {
   }
 

@@ -161,6 +161,16 @@ public final class TabTPSFabric implements ModInitializer, TabTPSPlatform<Server
   }
 
   @Override
+  public int serverDay() {
+    return (int) (this.server().overworld().dayTime() / 24000);
+  }
+
+  @Override
+  public int serverTime() {
+    return (int) (this.server().overworld().dayTime() % 24000);
+  }
+
+  @Override
   public void shutdown() {
   }
 

@@ -176,6 +176,16 @@ public final class TabTPSPlugin extends PluginBase implements TabTPSPlatform<Pla
   }
 
   @Override
+  public int serverDay() {
+    return (int) (this.getServer().getWorlds().iterator().next().getFullTime() / 24000);
+  }
+
+  @Override
+  public int serverTime() {
+    return (int) (this.getServer().getWorlds().iterator().next().getFullTime() % 24000);
+  }
+
+  @Override
   public @NonNull Logger logger() {
     return this.logger;
   }
